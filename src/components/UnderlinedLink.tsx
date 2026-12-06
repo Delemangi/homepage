@@ -2,20 +2,9 @@ import { Link, styled } from '@mui/material';
 
 const UnderlinedLink = styled(Link)(({ theme }) => ({
   '&:hover': {
-    backgroundImage: `linear-gradient(90deg, ${
-      theme.palette.mode === 'light'
-        ? theme.palette.info.main
-        : theme.palette.secondary.main
-    }, ${
-      theme.palette.mode === 'light'
-        ? theme.palette.info.main
-        : theme.palette.secondary.main
-    })`,
+    backgroundImage: `linear-gradient(90deg, ${theme.palette.secondary.main}, ${theme.palette.secondary.main})`,
     backgroundSize: '100% 2px',
-    color:
-      theme.palette.mode === 'light'
-        ? theme.palette.info.main
-        : theme.palette.secondary.main,
+    color: theme.palette.secondary.main,
   },
   '@media (prefers-reduced-motion: reduce)': {
     transition: 'none',
