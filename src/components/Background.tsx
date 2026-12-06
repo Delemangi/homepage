@@ -7,6 +7,11 @@ import Ripple from './Ripple';
 const createSquares = (stroke: string) =>
   `url("data:image/svg+xml;utf8,<svg width='56' height='56' viewBox='0 0 56 56' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M56 0H0V56' stroke='${stroke}' stroke-width='0.7' fill='none'/></svg>")`;
 
+// Fine static grain over the glow, so the gradients read as a surface rather
+// than a flat digital fill.
+const createGrain = (tone: string, opacity: number) =>
+  `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${tone} 0 0 0 0 ${tone} 0 0 0 0 ${tone} 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='${opacity}'/></svg>")`;
+
 const StyledBackground = styled(Box)(({ theme }) => {
   const isDark = theme.palette.mode === 'dark';
   const grid = createSquares(
@@ -27,8 +32,9 @@ const StyledBackground = styled(Box)(({ theme }) => {
   return {
     '&::after': {
       background: isDark
-        ? 'linear-gradient(180deg, transparent 0%, rgba(9, 11, 16, 0.34) 55%, rgba(9, 11, 16, 0.82) 100%)'
-        : 'linear-gradient(180deg, transparent 0%, rgba(247, 245, 248, 0.28) 55%, rgba(247, 245, 248, 0.78) 100%)',
+        ? `${createGrain('1', 0.07)}, linear-gradient(180deg, transparent 0%, rgba(9, 11, 16, 0.34) 55%, rgba(9, 11, 16, 0.82) 100%)`
+        : `${createGrain('0', 0.06)}, linear-gradient(180deg, transparent 0%, rgba(247, 245, 248, 0.28) 55%, rgba(247, 245, 248, 0.78) 100%)`,
+      backgroundSize: '180px 180px, cover',
       content: "''",
       inset: 0,
       pointerEvents: 'none',
