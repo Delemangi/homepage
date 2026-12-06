@@ -1,12 +1,12 @@
 export const TIMELINE_BADGE_COLORS = {
   education: {
     dark: {
-      background: '#1f4544',
-      foreground: '#7cf4e3',
+      background: '#22263a',
+      foreground: '#c2c9dc',
     },
     light: {
-      background: '#d8f3ef',
-      foreground: '#0d6b60',
+      background: '#eee7eb',
+      foreground: '#5f4954',
     },
   },
   work: {

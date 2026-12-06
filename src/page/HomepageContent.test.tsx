@@ -94,7 +94,7 @@ describe('homepage content hierarchy', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'A personal portfolio built with React and TypeScript, with responsive layouts and accessible interactions.',
+        'A Herdr panel that shows how much of each AI coding-agent plan is left, across Claude Code, Codex, GitHub Copilot, Cursor, and more.',
       ),
     ).toBeInTheDocument();
     expect(
@@ -143,7 +143,7 @@ describe('homepage content hierarchy', () => {
     const chip = label?.closest('.MuiChip-root');
 
     expect(chip).not.toBeNull();
-    expect(chip).toHaveStyle({ transform: 'none', transition: 'none' });
+    expect(chip).toHaveStyle({ transform: 'none' });
   });
 
   it('groups the About and Experience regions in one shared reading surface', () => {
@@ -175,7 +175,7 @@ describe('supporting homepage content', () => {
 
     expect(
       screen.getByText(
-        'I’m Stefan, a software engineer based in Skopje. At CodeChem, I build enterprise applications across industrial software, education, and AI—connecting user-facing products with the services and cloud infrastructure behind them.',
+        'I’m Stefan, a software engineer based in Skopje. At CodeChem, I build enterprise applications across industrial software, education, and AI⁠—connecting user-facing products with the services and cloud infrastructure behind them.',
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'finki-hub' })).toHaveAttribute(

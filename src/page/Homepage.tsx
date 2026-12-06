@@ -72,7 +72,7 @@ export default function Homepage() {
               margin: 'auto',
               minHeight: '100svh',
               paddingBottom: {
-                md: 12,
+                md: 7,
                 xs: 'calc(4rem + env(safe-area-inset-bottom, 0px))',
               },
               paddingTop: {

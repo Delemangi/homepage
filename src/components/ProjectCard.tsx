@@ -1,5 +1,5 @@
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { Box, type BoxProps, Stack, Typography } from '@mui/material';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { alpha, Box, type BoxProps, Stack, Typography } from '@mui/material';
 import { useRef } from 'react';
 
 import SkillChip from '../page/SkillChip';
@@ -88,6 +88,17 @@ const ProjectCard = ({
           outlineOffset: 3,
           transform: 'translateY(-2px)',
         },
+        '&:has(a:focus-visible), &:hover': {
+          '& .MuiChip-root': {
+            bgcolor: alpha(t.palette.primary.main, 0.08),
+            borderColor: alpha(t.palette.primary.main, 0.24),
+            color: t.palette.primary.main,
+          },
+          '& .project-arrow': {
+            color: t.palette.primary.main,
+            transform: 'translate(2px, -2px)',
+          },
+        },
         '&:hover': {
           '&::before': { opacity: 1 },
           boxShadow:
@@ -174,10 +185,19 @@ const ProjectCard = ({
           {title}
         </Typography>
         {primaryHref ? (
-          <OpenInNewIcon
+          <ArrowOutwardIcon
             aria-hidden="true"
+            className="project-arrow"
             fontSize="small"
-            sx={{ color: 'text.secondary', margin: 0.5 }}
+            sx={{
+              '@media (prefers-reduced-motion: reduce)': {
+                transition: 'none',
+              },
+              color: 'text.secondary',
+              margin: 0.5,
+              transition:
+                'transform 220ms cubic-bezier(.2,.8,.2,1), color 220ms ease',
+            }}
           />
         ) : null}
       </Box>
@@ -193,8 +213,6 @@ const ProjectCard = ({
       >
         {description}
       </Typography>
-
-      <Box sx={{ flexGrow: 1 }} />
 
       {tech.length > 0 ? (
         <Stack
