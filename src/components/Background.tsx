@@ -110,6 +110,7 @@ const Background = ({ children }: Props) => {
 
   return (
     <StyledBackground
+      data-scroll-container=""
       data-testid="ambient-background"
       onClick={handleClick}
     >

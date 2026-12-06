@@ -177,4 +177,20 @@ describe('App startup experience', () => {
 
     expect(screen.queryByTestId(INTRO_OVERLAY_TEST_ID)).not.toBeInTheDocument();
   });
+
+  it('lets touch users skip the decorative intro with a tap', () => {
+    vi.useFakeTimers();
+
+    render(
+      <ThemeModeProvider>
+        <App />
+      </ThemeModeProvider>,
+    );
+
+    expect(screen.getByTestId(INTRO_OVERLAY_TEST_ID)).toBeInTheDocument();
+
+    fireEvent.pointerDown(document);
+
+    expect(screen.queryByTestId(INTRO_OVERLAY_TEST_ID)).not.toBeInTheDocument();
+  });
 });

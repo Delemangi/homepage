@@ -52,9 +52,7 @@ export default function FloatingBar({
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    const scroller = barRef.current?.closest(
-      '[data-testid="ambient-background"]',
-    );
+    const scroller = barRef.current?.closest('[data-scroll-container]');
 
     let lastY = scroller?.scrollTop ?? 0;
 
