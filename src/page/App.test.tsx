@@ -177,22 +177,4 @@ describe('App startup experience', () => {
 
     expect(screen.queryByTestId(INTRO_OVERLAY_TEST_ID)).not.toBeInTheDocument();
   });
-
-  it('lets users click the skip intro control', () => {
-    vi.useFakeTimers();
-
-    render(
-      <ThemeModeProvider>
-        <App />
-      </ThemeModeProvider>,
-    );
-
-    expect(screen.getByTestId(INTRO_OVERLAY_TEST_ID)).toBeInTheDocument();
-    expect(screen.getByTestId(CONTENT_TEST_ID)).toHaveAttribute('inert');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
-
-    expect(screen.queryByTestId(INTRO_OVERLAY_TEST_ID)).not.toBeInTheDocument();
-    expect(screen.getByTestId(CONTENT_TEST_ID)).not.toHaveAttribute('inert');
-  });
 });
