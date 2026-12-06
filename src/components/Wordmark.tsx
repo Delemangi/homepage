@@ -5,14 +5,14 @@ const OPTICAL_OFFSETS: ReadonlyMap<string, string> = new Map([
   ['l', '-0.12em'],
 ]);
 
-const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-
 type Props = Readonly<{
   text: string;
 }>;
 
 export default function Wordmark({ text }: Props) {
-  return Array.from(segmenter.segment(text), ({ index, segment }) => {
+  // The title and its scramble glyphs are plain ASCII, so code points are
+  // enough here and no Intl.Segmenter support is needed.
+  return Array.from(text, (segment, index) => {
     const offset = OPTICAL_OFFSETS.get(segment);
 
     return (

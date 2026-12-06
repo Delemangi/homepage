@@ -1,10 +1,17 @@
-import { Link, styled } from '@mui/material';
+import { darken, Link, styled, type Theme } from '@mui/material';
+
+// Light-mode secondary sits right at 4.5:1 on the page background, so the hover
+// colour is nudged darker there to keep body-text contrast.
+const getHoverColor = (theme: Theme) =>
+  theme.palette.mode === 'light'
+    ? darken(theme.palette.secondary.main, 0.12)
+    : theme.palette.secondary.main;
 
 const UnderlinedLink = styled(Link)(({ theme }) => ({
   '&:hover': {
-    backgroundImage: `linear-gradient(90deg, ${theme.palette.secondary.main}, ${theme.palette.secondary.main})`,
+    backgroundImage: `linear-gradient(90deg, ${getHoverColor(theme)}, ${getHoverColor(theme)})`,
     backgroundSize: '100% 2px',
-    color: theme.palette.secondary.main,
+    color: getHoverColor(theme),
   },
   '@media (prefers-reduced-motion: reduce)': {
     transition: 'none',
