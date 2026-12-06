@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE_TITLE } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useTextScramble } from '../hooks/useScramble';
+import Wordmark from './Wordmark';
 
 const HANDOFF_DELAY_MS = 720;
 const EXIT_DELAY_MS = 1_400;
@@ -26,14 +27,17 @@ export const IntroSequence = ({ onComplete }: Props) => {
   const isDark = theme.palette.mode === 'dark';
 
   useEffect(() => {
+    // Escape skips on keyboards; any tap or click skips on touch screens.
     const skipIntro = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onComplete();
     };
 
     document.addEventListener('keydown', skipIntro);
+    document.addEventListener('pointerdown', onComplete);
 
     return () => {
       document.removeEventListener('keydown', skipIntro);
+      document.removeEventListener('pointerdown', onComplete);
     };
   }, [onComplete]);
 
@@ -146,7 +150,7 @@ export const IntroSequence = ({ onComplete }: Props) => {
           zIndex: 1,
         }}
       >
-        {text}
+        <Wordmark text={text} />
       </Typography>
     </Box>
   );

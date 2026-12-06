@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { alpha, Box, Typography } from '@mui/material';
 
 import Column from '../components/Column';
 import TextReveal from '../components/TextReveal';
@@ -26,19 +26,19 @@ const timeline: TimelineItem[] = [
     type: 'work',
   },
   {
-    endYear: '2024',
-    organization: 'Faculty of Computer Science and Engineering',
-    organizationHref: 'https://www.finki.ukim.mk/en',
-    position: 'BSc in Computer Science',
-    startYear: '2020',
-    type: 'education',
-  },
-  {
     endYear: '2025',
     organization: 'Faculty of Computer Science and Engineering',
     organizationHref: 'https://www.finki.ukim.mk/en',
     position: 'MSc in Data Science',
     startYear: '2024',
+    type: 'education',
+  },
+  {
+    endYear: '2024',
+    organization: 'Faculty of Computer Science and Engineering',
+    organizationHref: 'https://www.finki.ukim.mk/en',
+    position: 'BSc in Computer Science',
+    startYear: '2020',
     type: 'education',
   },
 ];
@@ -49,15 +49,23 @@ const TimelineItemComponent = ({ item }: { readonly item: TimelineItem }) => (
       '&::before': {
         backgroundColor: isCurrent(item)
           ? theme.palette.primary.main
-          : theme.palette.divider,
-        border: `2px solid ${theme.palette.background.paper}`,
+          : theme.palette.background.paper,
+        border: `2px solid ${
+          isCurrent(item)
+            ? theme.palette.primary.main
+            : alpha(theme.palette.text.secondary, 0.45)
+        }`,
         borderRadius: '50%',
+        boxShadow: isCurrent(item)
+          ? `0 0 0 4px ${alpha(theme.palette.primary.main, 0.16)}`
+          : 'none',
+        boxSizing: 'border-box',
         content: '""',
-        height: 8,
-        left: 0,
+        height: 10,
+        left: -0.5,
         position: 'absolute',
-        top: 'calc(30px + 0.45em)',
-        width: 8,
+        top: 36,
+        width: 10,
         zIndex: 1,
       },
       minWidth: 0,
@@ -88,20 +96,6 @@ const TimelineItemComponent = ({ item }: { readonly item: TimelineItem }) => (
       >
         {`${item.startYear}–${item.endYear}`}
       </Typography>
-      {isCurrent(item) && (
-        <Typography
-          component="span"
-          sx={(theme) => ({
-            color: theme.palette.primary.main,
-            fontSize: 11,
-            fontWeight: 650,
-            lineHeight: 1.5,
-            whiteSpace: 'nowrap',
-          })}
-        >
-          Current
-        </Typography>
-      )}
     </Box>
     <Box sx={{ minWidth: 0 }}>
       <Typography
@@ -164,8 +158,8 @@ export default function Timeline() {
           id="timeline-heading"
           sx={(t) => ({
             color: t.palette.text.primary,
-            fontSize: 'clamp(26px, 3vw, 32px)',
-            fontWeight: 700,
+            fontSize: 'clamp(26px, 3vw, 34px)',
+            fontWeight: 650,
             letterSpacing: '-0.035em',
             lineHeight: 1.12,
             mb: 2,
@@ -197,10 +191,18 @@ export default function Timeline() {
             component="li"
             key={`${item.type}-${item.position}-${item.startYear}`}
             sx={{
-              '&:not(:last-child)': {
-                borderBottom: '1px solid',
-                borderColor: 'divider',
+              // The separator starts at the text column so the rail stays
+              // one unbroken line.
+              '&:not(:last-child)::after': {
+                backgroundColor: 'divider',
+                bottom: 0,
+                content: '""',
+                height: '1px',
+                left: 20,
+                position: 'absolute',
+                right: 0,
               },
+              position: 'relative',
             }}
           >
             <TimelineItemComponent item={item} />

@@ -27,7 +27,27 @@ const HeroCopy = () => (
 
 export default function Introduction() {
   return (
-    <Column>
+    <Column
+      sx={(t) => ({
+        '&::before': {
+          background:
+            t.palette.mode === 'dark'
+              ? 'radial-gradient(closest-side at 30% 45%, rgba(139, 157, 255, 0.22), transparent), radial-gradient(closest-side at 68% 38%, rgba(255, 113, 216, 0.15), transparent)'
+              : 'radial-gradient(closest-side at 30% 45%, rgba(181, 25, 77, 0.09), transparent), radial-gradient(closest-side at 68% 38%, rgba(192, 68, 114, 0.08), transparent)',
+          content: "''",
+          filter: 'blur(40px)',
+          height: '160%',
+          left: '-12%',
+          pointerEvents: 'none',
+          position: 'absolute',
+          top: '-35%',
+          width: 'min(1100px, 125%)',
+          zIndex: -1,
+        },
+        isolation: 'isolate',
+        position: 'relative',
+      })}
+    >
       <HeroCopy />
       <Box
         sx={{

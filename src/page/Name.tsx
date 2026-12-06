@@ -1,5 +1,6 @@
 import { Link, Tooltip, Typography } from '@mui/material';
 
+import Wordmark from '../components/Wordmark';
 import { AURORA_ANIMATION, SITE_TITLE } from '../constants';
 import { useTextScramble } from '../hooks/useScramble';
 
@@ -18,9 +19,12 @@ export default function Name() {
         margin: 0,
       }}
     >
-      <Tooltip title="Scramble the site title">
+      <Tooltip
+        describeChild
+        title="Scramble the site title"
+      >
         <Link
-          aria-label="Scramble the site title"
+          aria-label={SITE_TITLE}
           component="button"
           id="site-title-target"
           onClickCapture={(event) => {
@@ -36,10 +40,7 @@ export default function Name() {
           }}
           sx={(theme) => ({
             '&:hover': {
-              color:
-                theme.palette.mode === 'dark'
-                  ? theme.palette.secondary.main
-                  : theme.palette.info.main,
+              filter: 'saturate(1.35) brightness(1.06)',
               scale: 1.02,
             },
             '@media (prefers-reduced-motion: reduce)': {
@@ -69,11 +70,11 @@ export default function Name() {
                 ? '0 0 34px rgba(139, 157, 255, 0.20)'
                 : '0 0 24px rgba(181, 25, 77, 0.10)',
             transition:
-              'scale 180ms cubic-bezier(.2,.8,.2,1), color 180ms ease-out',
+              'scale 180ms cubic-bezier(.2,.8,.2,1), filter 180ms ease-out',
           })}
           type="button"
         >
-          {text}
+          <Wordmark text={text} />
         </Link>
       </Tooltip>
     </Typography>

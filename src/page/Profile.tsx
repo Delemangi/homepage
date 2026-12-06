@@ -13,7 +13,7 @@ export default function Profile() {
           id="about-heading"
           sx={(t) => ({
             color: t.palette.text.primary,
-            fontSize: 'clamp(28px, 4vw, 40px)',
+            fontSize: 'clamp(26px, 3vw, 34px)',
             fontWeight: 650,
             letterSpacing: '-0.035em',
             lineHeight: 1.12,
@@ -30,15 +30,22 @@ export default function Profile() {
             fontSize: 16,
             lineHeight: 1.8,
             marginBottom: 2,
+            textWrap: 'pretty',
           }}
         >
           I’m Stefan, a software engineer based in Skopje. At CodeChem, I build
           enterprise applications across industrial software, education, and
-          AI—connecting user-facing products with the services and cloud
+          AI&#8288;—connecting user-facing products with the services and cloud
           infrastructure behind them.
         </Typography>
         <Typography
-          sx={{ color: 'text.secondary', fontSize: 16, lineHeight: 1.8 }}
+          sx={{
+            color: 'text.secondary',
+            fontSize: 16,
+            lineHeight: 1.8,
+            marginBottom: 2,
+            textWrap: 'pretty',
+          }}
         >
           My work spans full-stack delivery, system integrations, and production
           AI, with a focus on reliability, maintainability, and automated

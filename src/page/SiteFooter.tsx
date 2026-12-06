@@ -16,9 +16,9 @@ export default function SiteFooter() {
     <Box
       component="footer"
       sx={{
-        alignItems: { md: 'center', xs: 'flex-start' },
-        borderColor: 'divider',
+        alignItems: 'flex-start',
         borderTop: '1px solid',
+        borderTopColor: 'divider',
         display: 'flex',
         flexDirection: { md: 'row', xs: 'column' },
         gap: 2,

@@ -12,6 +12,9 @@ const SkillChip = ({ label }: SkillChipProps) => (
       '& .MuiChip-label': {
         px: 1.5,
       },
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
       bgcolor:
         t.palette.mode === 'dark'
           ? 'rgba(255, 255, 255, 0.06)'
@@ -28,7 +31,8 @@ const SkillChip = ({ label }: SkillChipProps) => (
           : '0 1px 0 rgba(0, 0, 0, 0.05)',
       color: 'text.secondary',
       transform: 'none',
-      transition: 'none',
+      transition:
+        'background-color 220ms ease, border-color 220ms ease, color 220ms ease',
     })}
   />
 );

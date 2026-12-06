@@ -33,11 +33,12 @@ const projects: readonly Project[] = [
   },
   {
     description:
-      'A personal portfolio built with React and TypeScript, with responsive layouts and accessible interactions.',
-    hrefCode: 'https://github.com/Delemangi/homepage',
-    hrefLive: 'https://delemangi.com',
-    tech: ['React', 'TypeScript', 'Vite', 'Material UI', 'Docker'],
-    title: 'homepage',
+      'A Herdr panel that shows how much of each AI coding-agent plan is left, across Claude Code, Codex, GitHub Copilot, Cursor, and more.',
+    hrefCode: 'https://github.com/Delemangi/sandglass',
+    hrefLive: 'https://herdr.dev/mods/Delemangi/sandglass/',
+    liveLabel: 'Mod page',
+    tech: ['JavaScript', 'Node.js', 'Herdr'],
+    title: 'sandglass',
   },
   {
     description:
@@ -61,7 +62,7 @@ export default function Portfolio() {
             fontWeight: 650,
             letterSpacing: '-0.045em',
             lineHeight: 1.08,
-            marginBottom: 1.5,
+            marginBottom: 2,
           })}
         >
           Open source & community
@@ -74,7 +75,7 @@ export default function Portfolio() {
             color: 'text.secondary',
             fontSize: 16,
             lineHeight: 1.75,
-            marginBottom: 1,
+            marginBottom: 3.5,
             maxWidth: '62ch',
           }}
         >

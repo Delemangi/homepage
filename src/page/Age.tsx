@@ -160,8 +160,8 @@ export default function Age() {
         }}
       >
         {decimalAge}
-      </Box>{' '}
-      years old
+      </Box>
+      {'\u{A0}years old'}
     </Typography>
   );
 }
