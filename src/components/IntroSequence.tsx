@@ -23,6 +23,7 @@ export const IntroSequence = ({ onComplete }: Props) => {
   const titleRef = useRef<HTMLDivElement>(null);
   const animationFrameRef = useRef<null | number>(null);
   const [phase, setPhase] = useState<IntroPhase>('entering');
+  const displayPhase: IntroPhase = reduceMotion ? 'exiting' : phase;
   const { start, text } = useTextScramble(SITE_TITLE, 640);
   const isDark = theme.palette.mode === 'dark';
 
@@ -43,7 +44,6 @@ export const IntroSequence = ({ onComplete }: Props) => {
 
   useEffect(() => {
     if (reduceMotion) {
-      setPhase('exiting');
       const reducedCompletionTimer = setTimeout(
         onComplete,
         REDUCED_MOTION_DELAY_MS,
@@ -92,7 +92,7 @@ export const IntroSequence = ({ onComplete }: Props) => {
     <Box
       aria-hidden="true"
       data-motion="reduced-opacity"
-      data-phase={phase}
+      data-phase={displayPhase}
       data-testid="intro-overlay"
       sx={{
         '&::after': {
@@ -104,7 +104,7 @@ export const IntroSequence = ({ onComplete }: Props) => {
           inset: 0,
           maskImage:
             'radial-gradient(circle at center, black 0%, transparent 72%)',
-          opacity: phase === 'handoff' ? 0 : 1,
+          opacity: displayPhase === 'handoff' ? 0 : 1,
           position: 'absolute',
           transition: 'opacity 520ms cubic-bezier(.16,1,.3,1)',
         },
@@ -116,7 +116,7 @@ export const IntroSequence = ({ onComplete }: Props) => {
         flexDirection: 'column',
         inset: 0,
         justifyContent: 'center',
-        opacity: phase === 'exiting' ? 0 : 1,
+        opacity: displayPhase === 'exiting' ? 0 : 1,
         overflow: 'hidden',
         position: 'fixed',
         transition: reduceMotion

@@ -18,9 +18,7 @@ const StaggeredReveal = ({ children, delay = 0 }: Props) => {
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout> | undefined;
 
-    if (reduceMotion) {
-      setIsVisible(true);
-    } else {
+    if (!reduceMotion) {
       timeout = setTimeout(() => {
         setIsVisible(true);
       }, delay);
