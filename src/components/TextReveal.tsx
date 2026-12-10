@@ -27,7 +27,6 @@ const TextReveal = ({ children, delay = 0, direction = 'up' }: Props) => {
 
   useEffect(() => {
     if (reduceMotion) {
-      setIsVisible(true);
       return () => {};
     }
 

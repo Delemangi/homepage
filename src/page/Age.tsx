@@ -46,12 +46,18 @@ export default function Age() {
   const pointerFocusRef = useRef(false);
 
   const showPrecision = focused || hovered || pointerPressed;
+  const [previousShowPrecision, setPreviousShowPrecision] =
+    useState(showPrecision);
 
-  useEffect(() => {
+  if (showPrecision !== previousShowPrecision) {
+    setPreviousShowPrecision(showPrecision);
+
     if (showPrecision) {
       setAge(getAge());
     }
+  }
 
+  useEffect(() => {
     const interval = setInterval(() => {
       setAge((previous) => {
         const next = getAge();

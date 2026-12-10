@@ -235,7 +235,7 @@ const SocialMedia = () => {
         role="status"
         sx={{
           border: 0,
-          clip: 'rect(0 0 0 0)',
+          clipPath: 'inset(50%)',
           height: '1px',
           margin: '-1px',
           overflow: 'hidden',
