@@ -18,7 +18,7 @@ export default function Wordmark({ text }: Props) {
     return (
       <span
         // The text has a fixed length, so each position is a stable identity.
-        key={`${index.toString()}-glyph`}
+        key={`${String(index)}-glyph`}
         style={offset ? { marginLeft: offset } : undefined}
       >
         {segment}

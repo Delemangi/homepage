@@ -85,7 +85,7 @@ export default function Homepage() {
           >
             <ColumnBox>
               <Box component="header">
-                <StaggeredReveal delay={0}>
+                <StaggeredReveal>
                   <Introduction />
                 </StaggeredReveal>
               </Box>
