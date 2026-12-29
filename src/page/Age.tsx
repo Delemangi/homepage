@@ -76,7 +76,7 @@ export default function Age() {
   const preciseAge = (
     Math.floor(age * AGE_PRECISION_FACTOR) / AGE_PRECISION_FACTOR
   ).toFixed(9);
-  const integerAge = Math.floor(age).toString();
+  const integerAge = String(Math.floor(age));
   const decimalAge = preciseAge.slice(preciseAge.indexOf('.'));
 
   return (
